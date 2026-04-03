@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toolegit Lawncare – Orange Park, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #2d6a2d;
+      --green-light: #3d8b3d;
+      --green-pale:  #f0f7f0;
+      --accent:      #f5a623;
+      --dark:        #1a1a1a;
+      --gray:        #555;
+      --light:       #f8f8f8;
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 16px rgba(0,0,0,.08);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo .leaf {
+      width: 36px; height: 36px;
+      background: var(--green);
+      border-radius: 50% 0 50% 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .nav-logo .leaf svg { fill: #fff; width: 20px; height: 20px; }
+
+    .nav-logo span {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -.3px;
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--green-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('hero.jpg') center center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero-img { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(0,0,0,.65) 0%,
+        rgba(0,0,0,.3) 60%,
+        rgba(0,0,0,.05) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 0 48px;
+      margin-top: 60px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+      margin-bottom: 20px;
+    }
+
+    .badge .dot {
+      width: 8px; height: 8px;
+      background: #5de05d;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-content h1 span { color: #7edd7e; }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.85);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 40px;
+      right: 48px;
+      display: flex;
+      gap: 2px;
+      z-index: 2;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 18px 28px;
+      text-align: center;
+      color: #fff;
+    }
+    .stat-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+    .stat-card:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+
+    .stat-card .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .stat-card .lbl { font-size: .75rem; opacity: .8; margin-top: 4px; }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 90px 48px; }
+
+    .section-label {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 520px;
+    }
+
+    .center { text-align: center; }
+    .center .section-sub { margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--green-pale); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.1);
+      border-top-color: var(--green);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: .9rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .why-img {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .why-badge {
+      position: absolute;
+      bottom: 24px; left: 24px;
+      background: var(--green);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-weight: 700;
+    }
+
+    .why-badge .big { font-size: 1.4rem; }
+    .why-badge .sm  { font-size: .8rem; opacity: .85; }
+
+    .why-points { list-style: none; margin-top: 28px; display: grid; gap: 16px; }
+
+    .why-points li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .check {
+      width: 26px; height: 26px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .check svg { fill: #fff; width: 13px; height: 13px; }
+
+    .why-points li p { font-size: .95rem; color: var(--gray); }
+    .why-points li strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--light); }
+
+    .stars {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .overall {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 16px 0 50px;
+    }
+
+    .overall .big-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .overall .sub { font-size: .9rem; color: var(--gray); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      position: relative;
+    }
+
+    .review-card .quote {
+      font-size: 3rem;
+      color: var(--green-pale);
+      line-height: .6;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .review-card p {
+      font-size: .92rem;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .reviewer .name { font-weight: 600; font-size: .9rem; }
+    .reviewer .date { font-size: .78rem; color: #aaa; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--green);
+      text-align: center;
+      padding: 80px 48px;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,.8);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-white {
+      background: #fff;
+      color: var(--green);
+    }
+    .btn-white:hover { background: #eee; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,.5);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.7);
+      padding: 48px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .footer-brand .nav-logo span { color: #7edd7e; }
+    .footer-brand p {
+      font-size: .87rem;
+      margin-top: 12px;
+      max-width: 240px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .footer-col ul { list-style: none; display: grid; gap: 8px; }
+    .footer-col li { font-size: .87rem; }
+    .footer-col a { color: rgba(255,255,255,.65); text-decoration: none; }
+    .footer-col a:hover { color: #7edd7e; }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .8rem;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .black-owned {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: .78rem;
+      margin-bottom: 10px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 60px 24px; }
+      .hero-content { padding: 0 24px; }
+      .hero-stats { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="leaf">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5.5-11 4z"/>
+      </svg>
+    </div>
+    <span>Toolegit Lawncare</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <span class="dot"></span>
+      Now Accepting New Clients – Orange Park, FL
+    </div>
+    <h1>Your Lawn,<br/><span>Our Passion.</span></h1>
+    <p>Professional lawn care that keeps your property looking its best — fast response, fair pricing, and results you can count on.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.47 11.47 0 0 0 .57 3.6 1 1 0 0 1-.25 1.01z"/></svg>
+        Get a Free Quote
+      </a>
+      <a href="#services" class="btn btn-outline">View Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">4.6★</div>
+      <div class="lbl">Google Rating</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">49+</div>
+      <div class="lbl">Reviews</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">&lt;1hr</div>
+      <div class="lbl">Response Time</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="center">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Complete Lawn Care Solutions</h2>
+      <p class="section-sub">From weekly maintenance to one-time clean-ups, we handle it all so you don't have to.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <h3>Lawn Mowing</h3>
+        <p>Regular cutting keeps your yard neat, healthy, and growing strong throughout the season.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <h3>Edging & Trimming</h3>
+        <p>Clean, defined edges along walkways, driveways, and borders for a polished finish.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌳</div>
+        <h3>Tree Trimming</h3>
+        <p>Safe, expert trimming to keep your trees healthy and your yard looking open and clean.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍂</div>
+        <h3>Leaf & Debris Cleanup</h3>
+        <p>Full yard cleanups to clear leaves, clippings, and debris from any season.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h3>Mulching</h3>
+        <p>Protect your plant beds and add great curb appeal with fresh mulch installation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏡</div>
+        <h3>Landscape Maintenance</h3>
+        <p>Ongoing care for shrubs, flower beds, and garden areas to keep everything thriving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section id="about">
+  <div class="why-grid">
+    <div class="why-img">
+      <img src="about.jpg" alt="Toolegit Lawncare – beautifully maintained home" />
+      <div class="why-badge">
+        <div class="big">★ 4.6</div>
+        <div class="sm">49 Google Reviews</div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Why Toolegit</p>
+      <h2 class="section-title">Fast, Reliable, and Built on Trust</h2>
+      <p class="section-sub">We're a Black-owned local business serving Orange Park and surrounding areas. Our goal is simple — show up fast, do great work, and leave your yard looking amazing.</p>
+      <ul class="why-points">
+        <li>
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+          <div>
+            <strong>Lightning-Fast Response</strong>
+            <p>Customers report responses in under 5 minutes and same-day estimates.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+          <div>
+            <strong>Budget-Friendly Pricing</strong>
+            <p>Honest estimates tailored to your needs — no hidden fees, no surprises.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+          <div>
+            <strong>Knowledgeable & Professional</strong>
+            <p>Deep expertise in lawn care — we treat your yard like our own.</p>
+          </div>
+        </li>
+        <li>
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+          <div>
+            <strong>Local & Community-Rooted</strong>
+            <p>Proudly Black-owned and serving the Orange Park community.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="center">
+    <p class="section-label">Customer Reviews</p>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="overall">
+      <div class="big-num">4.6</div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="sub">49 reviews on Google</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"</div>
+      <p>I contacted this company and within 5 mins he responded back. He came to my house that day and gave me an estimate that was in my budget and came the next day to complete the job. He is very professional and knowledgeable about lawn care.</p>
+      <div class="reviewer">
+        <div class="avatar">OP</div>
+        <div>
+          <div class="name">Olivia Peek</div>
+          <div class="date">3 years ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"</div>
+      <p>I needed a tree trimmed and Toolegit Lawncare had it done the next day and did an awesome job. I highly recommend for any of your lawncare needs. Thank you!</p>
+      <div class="reviewer">
+        <div class="avatar">MD</div>
+        <div>
+          <div class="name">Michael Dudley</div>
+          <div class="date">9 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote">"</div>
+      <p>10/10 Service. I needed my lawn trimmed, and after I called, within an hour they were at my door to take care of my yard. Lawn looks great — will be staying with them for a long while.</p>
+      <div class="reviewer">
+        <div class="avatar">PK</div>
+        <div>
+          <div class="name">Pikaboo (NJ)</div>
+          <div class="date">7 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <h2>Ready for a Beautiful Lawn?</h2>
+  <p>Get a free estimate today — we respond fast and show up ready to work.</p>
+  <div class="cta-buttons">
+    <a href="tel:+1" class="btn btn-white">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#2d6a2d"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.47 11.47 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.47 11.47 0 0 0 .57 3.6 1 1 0 0 1-.25 1.01z"/></svg>
+      Call Now
+    </a>
+    <a href="https://maps.google.com/?q=141+Old+Orange+Park+Rd,+Orange+Park,+FL+32073" target="_blank" class="btn btn-ghost">
+      📍 Get Directions
+    </a>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem;opacity:.7;">Serving Orange Park, FL · Opens 8 AM · Mon–Sat</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="leaf">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 5.5-11 4z"/>
+          </svg>
+        </div>
+        <span>Toolegit Lawncare</span>
+      </a>
+      <p>Professional lawn care serving Orange Park and surrounding areas. Fast response, quality results.</p>
+      <br/>
+      <div class="black-owned">✊ Proudly Black-Owned Business</div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Lawn Mowing</li>
+        <li>Edging & Trimming</li>
+        <li>Tree Trimming</li>
+        <li>Leaf Cleanup</li>
+        <li>Mulching</li>
+        <li>Landscape Maintenance</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <ul>
+        <li>141 Old Orange Park Rd</li>
+        <li>Orange Park, FL 32073</li>
+        <li style="margin-top:8px;">Opens 8 AM · Mon–Sat</li>
+        <li style="margin-top:8px;"><a href="https://g.co/kgs/toolegit" target="_blank">★ 4.6 on Google (49 reviews)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Toolegit Lawncare · Orange Park, FL · All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
